@@ -12,7 +12,7 @@ export default function Hero() {
         <span>Welcome to my development space</span>
       </div>
       <h1 className="hero-title">
-        Building Premium Digital Experiences
+        Building Premium Digital <span className="gradient-text">Experiences</span>
       </h1>
       <p className="hero-subtitle">
         I am a Full-Stack Software Developer specializing in creating high-performance web applications, beautiful UI/UX components, and integrated productivity systems.
