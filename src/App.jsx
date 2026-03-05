@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { NavigationProvider, useNavigation } from './context/NavigationContext';
 import Layout from './components/Layout';
+import Hero from './components/Hero';
+import About from './components/About';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import Dashboard from './components/Dashboard';
 
 function AppContent() {
   const { currentPage } = useNavigation();
@@ -10,11 +16,28 @@ function AppContent() {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <Hero />;
+      case 'about':
+        return <About />;
+      case 'projects':
+        return <Projects />;
+      case 'skills':
+        return <Skills />;
+      case 'contact':
+        return <Contact />;
+      case 'dashboard':
+        return <Dashboard />;
+      default:
+        return <Hero />;
+    }
+  };
+
   return (
     <Layout theme={theme} toggleTheme={toggleTheme}>
-      <div style={{ padding: '40px 0', textAlign: 'center' }}>
-        <h1>Active Section: {currentPage.toUpperCase()}</h1>
-      </div>
+      {renderPage()}
     </Layout>
   );
 }
