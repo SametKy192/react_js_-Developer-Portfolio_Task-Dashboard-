@@ -12,15 +12,15 @@ export default function Hero() {
 
   useEffect(() => {
     const currentRole = roles[roleIndex];
-    let typingSpeed = isDeleting ? 30 : 80;
+    let typingSpeed = isDeleting ? 40 : 100; // Adjusted speed
 
     if (!isDeleting && charIndex === currentRole.length) {
-      typingSpeed = 2000;
+      typingSpeed = 1500; // Shortened pause
       setIsDeleting(true);
     } else if (isDeleting && charIndex === 0) {
       setIsDeleting(false);
       setRoleIndex((prev) => (prev + 1) % roles.length);
-      typingSpeed = 500;
+      typingSpeed = 400;
     }
 
     const timer = setTimeout(() => {
