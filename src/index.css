@@ -266,3 +266,15 @@ body {
   display: flex;
   gap: 16px;
 }
+
+/* Typing animation styling */
+.typing-cursor {
+  color: var(--primary);
+  font-weight: 400;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: var(--primary) }
+}

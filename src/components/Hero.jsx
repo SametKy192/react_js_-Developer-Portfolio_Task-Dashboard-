@@ -12,15 +12,15 @@ export default function Hero() {
 
   useEffect(() => {
     const currentRole = roles[roleIndex];
-    let typingSpeed = isDeleting ? 40 : 100; // Adjusted speed
+    let typingSpeed = isDeleting ? 30 : 80;
 
     if (!isDeleting && charIndex === currentRole.length) {
-      typingSpeed = 1500; // Shortened pause
+      typingSpeed = 2000;
       setIsDeleting(true);
     } else if (isDeleting && charIndex === 0) {
       setIsDeleting(false);
       setRoleIndex((prev) => (prev + 1) % roles.length);
-      typingSpeed = 400;
+      typingSpeed = 500;
     }
 
     const timer = setTimeout(() => {
@@ -44,6 +44,7 @@ export default function Hero() {
       <h1 className="hero-title">
         Hi, I'm a <br />
         <span className="gradient-text">{typedText}</span>
+        <span className="typing-cursor">|</span>
       </h1>
       <p className="hero-subtitle">
         I build high-performance web applications, focus on pixel-perfect details, and construct interactive developer productivity suites.
