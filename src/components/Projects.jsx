@@ -75,3 +75,5 @@ export default function Projects() {
     </div>
   );
 }
+
+// hover update
