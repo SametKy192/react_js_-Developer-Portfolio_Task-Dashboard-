@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 
 const initialProjects = [
@@ -37,12 +37,28 @@ const initialProjects = [
 ];
 
 export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState('All');
+  const filters = ['All', 'Frontend', 'Backend', 'Fullstack', 'Mobile'];
+
   return (
     <div className="projects-page">
       <div className="section-header">
         <h2 className="section-title">Projects</h2>
         <p className="section-subtitle">Some of my recent engineering projects</p>
       </div>
+
+      <div className="filters-container">
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            onClick={() => setActiveFilter(filter)}
+            className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+
       <div className="projects-grid">
         {initialProjects.map((project, idx) => (
           <div key={idx} className="project-card glass-panel">
@@ -75,5 +91,3 @@ export default function Projects() {
     </div>
   );
 }
-
-// hover update
