@@ -40,6 +40,10 @@ export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
   const filters = ['All', 'Frontend', 'Backend', 'Fullstack', 'Mobile'];
 
+  const filteredProjects = activeFilter === 'All'
+    ? initialProjects
+    : initialProjects.filter(p => p.category === activeFilter);
+
   return (
     <div className="projects-page">
       <div className="section-header">
@@ -60,7 +64,7 @@ export default function Projects() {
       </div>
 
       <div className="projects-grid">
-        {initialProjects.map((project, idx) => (
+        {filteredProjects.map((project, idx) => (
           <div key={idx} className="project-card glass-panel">
             <div className="project-header">
               <FolderGit2 className="project-icon" size={24} />
