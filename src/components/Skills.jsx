@@ -54,3 +54,5 @@ export default function Skills() {
     </div>
   );
 }
+
+// style loaded
