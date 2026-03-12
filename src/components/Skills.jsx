@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 const skillsData = [
   {
@@ -31,6 +31,13 @@ const skillsData = [
 ];
 
 export default function Skills() {
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setAnimate(true), 200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="skills-page">
       <div className="section-header">
@@ -44,7 +51,19 @@ export default function Skills() {
             <div className="skills-list">
               {group.items.map((skill, sIdx) => (
                 <div key={sIdx} className="skill-item">
-                  <span>{skill.name}</span>
+                  <div className="skill-info">
+                    <span className="skill-name">{skill.name}</span>
+                    <span className="skill-percentage">{skill.level}%</span>
+                  </div>
+                  <div className="skill-bar-bg">
+                    <div
+                      className="skill-bar-fill"
+                      style={{
+                        width: animate ? `${skill.level}%` : '0%',
+                        transition: 'width 1.5s cubic-bezier(0.1, 0.8, 0.2, 1)'
+                      }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -54,5 +73,3 @@ export default function Skills() {
     </div>
   );
 }
-
-// style loaded
