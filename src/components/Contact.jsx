@@ -78,3 +78,5 @@ export default function Contact() {
     </div>
   );
 }
+
+// styled layout
