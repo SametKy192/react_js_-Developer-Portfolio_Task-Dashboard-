@@ -632,3 +632,15 @@ body {
 .btn-submit {
   width: 100%;
 }
+
+/* Validation CSS helper */
+.error-input {
+  border-color: var(--accent) !important;
+}
+
+.error-text {
+  color: var(--accent);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}

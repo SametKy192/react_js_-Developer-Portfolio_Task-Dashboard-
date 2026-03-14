@@ -114,3 +114,5 @@ export default function Contact() {
     </div>
   );
 }
+
+// validation configured
