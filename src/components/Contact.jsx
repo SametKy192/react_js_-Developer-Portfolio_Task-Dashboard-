@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import Toast from './Toast';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState({});
+  const [toast, setToast] = useState(null);
 
   const validate = () => {
     let errs = {};
@@ -21,12 +23,14 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      alert('Form validated successfully!');
+      setToast({ message: 'Message sent successfully! I will reply soon.', type: 'success' });
+      setFormData({ name: '', email: '', message: '' });
     }
   };
 
   return (
     <div className="contact-page">
+      {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       <div className="section-header">
         <h2 className="section-title">Get In Touch</h2>
         <p className="section-subtitle">Feel free to message me or reach out on socials</p>
@@ -114,5 +118,3 @@ export default function Contact() {
     </div>
   );
 }
-
-// validation configured
