@@ -644,3 +644,42 @@ body {
   display: block;
   margin-top: 4px;
 }
+
+/* Toast styles */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+  z-index: 10000;
+  border: 1px solid transparent;
+}
+
+.toast-success {
+  background-color: #064e3b;
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+.toast-message {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: var(--transition);
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
