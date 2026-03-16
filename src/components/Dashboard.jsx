@@ -26,3 +26,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+// style verified
