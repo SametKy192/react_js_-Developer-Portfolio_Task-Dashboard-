@@ -4,9 +4,10 @@ export const db = {
   get(key, defaultValue = null) {
     try {
       const data = localStorage.getItem(DB_PREFIX + key);
-      return data ? JSON.parse(data) : defaultValue;
+      if (!data) return defaultValue;
+      return JSON.parse(data);
     } catch (e) {
-      console.error('Error reading from localStorage', e);
+      console.warn('Error reading from localStorage, parsing fallback', e);
       return defaultValue;
     }
   },
@@ -15,7 +16,7 @@ export const db = {
     try {
       localStorage.setItem(DB_PREFIX + key, JSON.stringify(value));
     } catch (e) {
-      console.error('Error writing to localStorage', e);
+      console.warn('Error writing to localStorage', e);
     }
   }
 };
