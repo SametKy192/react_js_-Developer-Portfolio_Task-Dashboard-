@@ -36,6 +36,12 @@ export default function TodoManager() {
     db.set('tasks', updated);
   };
 
+  const filteredTasks = tasks.filter(t => {
+    if (filter === 'active') return !t.completed;
+    if (filter === 'completed') return t.completed;
+    return true;
+  });
+
   return (
     <div className="todo-widget glass-panel">
       <div className="widget-header">
@@ -52,15 +58,30 @@ export default function TodoManager() {
           <Plus size={20} />
         </button>
       </form>
-      <div className="todo-list">
-        {tasks.map(task => (
-          <div key={task.id} className={`todo-item ${task.completed ? 'completed' : ''}`}>
-            <button onClick={() => toggleTask(task.id)} className="todo-check-btn">
-              {task.completed ? <CheckCircle2 size={18} /> : <Circle size={18} />}
-            </button>
-            <span className="todo-text">{task.text}</span>
-          </div>
+      <div className="todo-filters">
+        {['all', 'active', 'completed'].map(f => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`todo-filter-btn ${filter === f ? 'active' : ''}`}
+          >
+            {f.charAt(0).toUpperCase() + f.slice(1)}
+          </button>
         ))}
+      </div>
+      <div className="todo-list">
+        {filteredTasks.length === 0 ? (
+          <div className="todo-empty">No tasks found</div>
+        ) : (
+          filteredTasks.map(task => (
+            <div key={task.id} className={`todo-item ${task.completed ? 'completed' : ''}`}>
+              <button onClick={() => toggleTask(task.id)} className="todo-check-btn">
+                {task.completed ? <CheckCircle2 size={18} /> : <Circle size={18} />}
+              </button>
+              <span className="todo-text">{task.text}</span>
+            </div>
+          ))
+        )}
       </div>
     </div>
   );
