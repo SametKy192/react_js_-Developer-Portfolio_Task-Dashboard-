@@ -1,4 +1,5 @@
 import React from 'react';
+import TodoManager from './TodoManager';
 
 export default function Dashboard() {
   return (
@@ -10,9 +11,7 @@ export default function Dashboard() {
 
       <div className="dashboard-grid">
         <div className="dashboard-left col-span-2">
-          <div className="glass-panel" style={{ padding: '40px', minHeight: '300px' }}>
-            <h3>Task Manager Shell</h3>
-          </div>
+          <TodoManager />
         </div>
         <div className="dashboard-right">
           <div className="glass-panel" style={{ padding: '30px', minHeight: '150px', marginBottom: '24px' }}>
@@ -26,5 +25,3 @@ export default function Dashboard() {
     </div>
   );
 }
-
-// style verified
