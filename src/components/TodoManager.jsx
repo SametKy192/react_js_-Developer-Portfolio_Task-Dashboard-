@@ -38,6 +38,12 @@ export default function TodoManager() {
     db.set('tasks', updated);
   };
 
+  const deleteTask = (id) => {
+    const updated = tasks.filter(t => t.id !== id);
+    setTasks(updated);
+    db.set('tasks', updated);
+  };
+
   const startEdit = (id, text) => {
     setEditingId(id);
     setEditingText(text);
@@ -98,7 +104,10 @@ export default function TodoManager() {
             ) : (
               <>
                 <span className="todo-text">{task.text}</span>
-                <button onClick={() => startEdit(task.id, task.text)} className="todo-action-btn"><Edit2 size={14} /></button>
+                <div className="todo-item-actions">
+                  <button onClick={() => startEdit(task.id, task.text)} className="todo-action-btn"><Edit2 size={14} /></button>
+                  <button onClick={() => deleteTask(task.id)} className="todo-action-btn delete"><Trash2 size={14} /></button>
+                </div>
               </>
             )}
           </div>
