@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../services/db';
-import { Plus, CheckCircle2, Circle } from 'lucide-react';
+import { Plus, Trash2, Edit2, CheckCircle2, Circle, Check } from 'lucide-react';
 
 export default function TodoManager() {
   const [tasks, setTasks] = useState([]);
   const [newTaskText, setNewTaskText] = useState('');
   const [filter, setFilter] = useState('all');
+  const [editingId, setEditingId] = useState(null);
+  const [editingText, setEditingText] = useState('');
 
   useEffect(() => {
     const savedTasks = db.get('tasks', [
@@ -34,6 +36,19 @@ export default function TodoManager() {
     const updated = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
     setTasks(updated);
     db.set('tasks', updated);
+  };
+
+  const startEdit = (id, text) => {
+    setEditingId(id);
+    setEditingText(text);
+  };
+
+  const saveEdit = (id) => {
+    if (!editingText.trim()) return;
+    const updated = tasks.map(t => t.id === id ? { ...t, text: editingText.trim() } : t);
+    setTasks(updated);
+    db.set('tasks', updated);
+    setEditingId(null);
   };
 
   const filteredTasks = tasks.filter(t => {
@@ -70,18 +85,24 @@ export default function TodoManager() {
         ))}
       </div>
       <div className="todo-list">
-        {filteredTasks.length === 0 ? (
-          <div className="todo-empty">No tasks found</div>
-        ) : (
-          filteredTasks.map(task => (
-            <div key={task.id} className={`todo-item ${task.completed ? 'completed' : ''}`}>
-              <button onClick={() => toggleTask(task.id)} className="todo-check-btn">
-                {task.completed ? <CheckCircle2 size={18} /> : <Circle size={18} />}
-              </button>
-              <span className="todo-text">{task.text}</span>
-            </div>
-          ))
-        )}
+        {filteredTasks.map(task => (
+          <div key={task.id} className={`todo-item ${task.completed ? 'completed' : ''}`}>
+            <button onClick={() => toggleTask(task.id)} className="todo-check-btn">
+              {task.completed ? <CheckCircle2 size={18} /> : <Circle size={18} />}
+            </button>
+            {editingId === task.id ? (
+              <div className="todo-edit-group">
+                <input type="text" value={editingText} onChange={(e) => setEditingText(e.target.value)} />
+                <button onClick={() => saveEdit(task.id)} className="todo-save-btn"><Check size={16} /></button>
+              </div>
+            ) : (
+              <>
+                <span className="todo-text">{task.text}</span>
+                <button onClick={() => startEdit(task.id, task.text)} className="todo-action-btn"><Edit2 size={14} /></button>
+              </>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
