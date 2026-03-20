@@ -43,14 +43,38 @@ export default function Pomodoro() {
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:&amp;amp;amp;amp;${secs.toString().padStart(2, '0')}`;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const handleReset = () => {
+    setTimeLeft(modeDurations[mode]);
+    setIsActive(false);
   };
 
   return (
     <div className="pomodoro-widget glass-panel">
       <h3>Pomodoro Timer</h3>
-      <div className="pomodoro-timer-display" style={{ fontSize: '36px', textAlign: 'center', margin: '20px 0' }}>
+      <div className="pomodoro-modes">
+        {['work', 'short', 'long'].map(m => (
+          <button
+            key={m}
+            onClick={() => setMode(m)}
+            className={`pomodoro-mode-btn ${mode === m ? 'active' : ''}`}
+          >
+            {m === 'work' ? 'Focus' : m === 'short' ? 'Short Break' : 'Long Break'}
+          </button>
+        ))}
+      </div>
+      <div className="pomodoro-timer-display" style={{ fontSize: '48px', textAlign: 'center', margin: '24px 0', fontWeight: '700' }}>
         {formatTime(timeLeft)}
+      </div>
+      <div className="pomodoro-controls" style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+        <button onClick={() => setIsActive(!isActive)} className="btn btn-primary btn-round">
+          {isActive ? <Pause size={18} /> : <Play size={18} />}
+        </button>
+        <button onClick={handleReset} className="btn btn-secondary btn-round">
+          <RotateCcw size={16} />
+        </button>
       </div>
     </div>
   );

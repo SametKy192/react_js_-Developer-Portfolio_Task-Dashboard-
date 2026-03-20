@@ -905,3 +905,46 @@ body {
   justify-content: center;
   cursor: pointer;
 }
+
+/* Pomodoro styling */
+.pomodoro-widget {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pomodoro-modes {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+
+.pomodoro-mode-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: var(--transition);
+}
+
+.pomodoro-mode-btn.active, .pomodoro-mode-btn:hover {
+  background: var(--primary-glow);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-round {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}

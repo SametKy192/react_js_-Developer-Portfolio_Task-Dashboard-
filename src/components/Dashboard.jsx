@@ -1,5 +1,6 @@
 import React from 'react';
 import TodoManager from './TodoManager';
+import Pomodoro from './Pomodoro';
 
 export default function Dashboard() {
   return (
@@ -10,14 +11,12 @@ export default function Dashboard() {
       </div>
 
       <div className="dashboard-grid">
-        <div className="dashboard-left col-span-2">
+        <div className="dashboard-left">
           <TodoManager />
         </div>
         <div className="dashboard-right">
-          <div className="glass-panel" style={{ padding: '30px', minHeight: '150px', marginBottom: '24px' }}>
-            <h3>Pomodoro Timer Shell</h3>
-          </div>
-          <div className="glass-panel" style={{ padding: '30px', minHeight: '150px' }}>
+          <Pomodoro />
+          <div className="glass-panel" style={{ padding: '30px', minHeight: '150px', marginTop: '24px' }}>
             <h3>GitHub Stats Shell</h3>
           </div>
         </div>
