@@ -20,9 +20,55 @@ export default function Pomodoro() {
   const strokeDashoffset = 283 - (283 * progress) / 100;
 
   useEffect(() => {
+    setSoundEnabled(db.get('sound_enabled', true));
+  }, []);
+
+  useEffect(() => {
     setTimeLeft(modeDurations[mode]);
     setIsActive(false);
+    if (timerRef.current) clearInterval(timerRef.current);
   }, [mode]);
+
+  useEffect(() => {
+    if (isActive) {
+      timerRef.current = setInterval(() => {
+        setTimeLeft((prev) => {
+          if (prev <= 1) {
+            clearInterval(timerRef.current);
+            setIsActive(false);
+            if (soundEnabled) {
+              playAlertSound();
+            }
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    } else {
+      if (timerRef.current) clearInterval(timerRef.current);
+    }
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isActive, soundEnabled]);
+
+  const playAlertSound = () => {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
+      gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      oscillator.start();
+      setTimeout(() => oscillator.stop(), 500);
+    } catch (e) {
+      console.log('Audio error', e);
+    }
+  };
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -30,17 +76,61 @@ export default function Pomodoro() {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const handleReset = () => {
+    setTimeLeft(modeDurations[mode]);
+    setIsActive(false);
+  };
+
+  const toggleSound = () => {
+    const newVal = !soundEnabled;
+    setSoundEnabled(newVal);
+    db.set('sound_enabled', newVal);
+  };
+
   return (
     <div className="pomodoro-widget glass-panel">
-      <h3>Pomodoro</h3>
-      <div className="pomodoro-ring-container" style={{ position: 'relative', width: '120px', height: '120px', margin: '24px auto', display: 'flex', alignItems: 'center', justifycontent: 'center' }}>
-        <svg width="120" height="120" viewBox="0 0 100 100" style={{ transform: 'rotate(-90deg)', position: 'absolute' }}>
-          <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="6" />
-          <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" strokeWidth="6" strokeDasharray="283" strokeDashoffset={strokeDashoffset} />
+      <div className="widget-header">
+        <h3>Pomodoro</h3>
+        <button onClick={toggleSound} className="sound-toggle-btn">
+          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        </button>
+      </div>
+      <div className="pomodoro-modes">
+        {['work', 'short', 'long'].map(m => (
+          <button
+            key={m}
+            onClick={() => setMode(m)}
+            className={`pomodoro-mode-btn ${mode === m ? 'active' : ''}`}
+          >
+            {m === 'work' ? 'Focus' : m === 'short' ? 'Break' : 'Long Break'}
+          </button>
+        ))}
+      </div>
+      
+      <div className="pomodoro-ring-container">
+        <svg className="pomodoro-ring" width="120" height="120" viewBox="0 0 100 100">
+          <circle className="pomodoro-ring-bg" cx="50" cy="50" r="45" />
+          <circle
+            className="pomodoro-ring-progress"
+            cx="50"
+            cy="50"
+            r="45"
+            strokeDasharray="283"
+            strokeDashoffset={strokeDashoffset}
+          />
         </svg>
-        <div className="pomodoro-timer-display" style={{ zIndex: 10 }}>
+        <div className="pomodoro-timer-display">
           {formatTime(timeLeft)}
         </div>
+      </div>
+
+      <div className="pomodoro-controls">
+        <button onClick={() => setIsActive(!isActive)} className="btn btn-primary btn-round">
+          {isActive ? <Pause size={18} /> : <Play size={18} />}
+        </button>
+        <button onClick={handleReset} className="btn btn-secondary btn-round">
+          <RotateCcw size={16} />
+        </button>
       </div>
     </div>
   );
