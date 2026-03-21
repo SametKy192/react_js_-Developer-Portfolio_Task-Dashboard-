@@ -135,3 +135,5 @@ export default function Pomodoro() {
     </div>
   );
 }
+
+// styled overlay
