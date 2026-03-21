@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import { Play, Pause, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { db } from '../services/db';
 
 export default function Pomodoro() {
   const [mode, setMode] = useState('work');
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isActive, setIsActive] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const timerRef = useRef(null);
 
   const modeDurations = {
@@ -13,32 +15,14 @@ export default function Pomodoro() {
     long: 15 * 60
   };
 
+  const totalSeconds = modeDurations[mode];
+  const progress = (timeLeft / totalSeconds) * 100;
+  const strokeDashoffset = 283 - (283 * progress) / 100;
+
   useEffect(() => {
     setTimeLeft(modeDurations[mode]);
     setIsActive(false);
-    if (timerRef.current) clearInterval(timerRef.current);
   }, [mode]);
-
-  useEffect(() => {
-    if (isActive) {
-      timerRef.current = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            clearInterval(timerRef.current);
-            setIsActive(false);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    } else {
-      if (timerRef.current) clearInterval(timerRef.current);
-    }
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isActive]);
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -46,35 +30,17 @@ export default function Pomodoro() {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const handleReset = () => {
-    setTimeLeft(modeDurations[mode]);
-    setIsActive(false);
-  };
-
   return (
     <div className="pomodoro-widget glass-panel">
-      <h3>Pomodoro Timer</h3>
-      <div className="pomodoro-modes">
-        {['work', 'short', 'long'].map(m => (
-          <button
-            key={m}
-            onClick={() => setMode(m)}
-            className={`pomodoro-mode-btn ${mode === m ? 'active' : ''}`}
-          >
-            {m === 'work' ? 'Focus' : m === 'short' ? 'Short Break' : 'Long Break'}
-          </button>
-        ))}
-      </div>
-      <div className="pomodoro-timer-display" style={{ fontSize: '48px', textAlign: 'center', margin: '24px 0', fontWeight: '700' }}>
-        {formatTime(timeLeft)}
-      </div>
-      <div className="pomodoro-controls" style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-        <button onClick={() => setIsActive(!isActive)} className="btn btn-primary btn-round">
-          {isActive ? <Pause size={18} /> : <Play size={18} />}
-        </button>
-        <button onClick={handleReset} className="btn btn-secondary btn-round">
-          <RotateCcw size={16} />
-        </button>
+      <h3>Pomodoro</h3>
+      <div className="pomodoro-ring-container" style={{ position: 'relative', width: '120px', height: '120px', margin: '24px auto', display: 'flex', alignItems: 'center', justifycontent: 'center' }}>
+        <svg width="120" height="120" viewBox="0 0 100 100" style={{ transform: 'rotate(-90deg)', position: 'absolute' }}>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="6" />
+          <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" strokeWidth="6" strokeDasharray="283" strokeDashoffset={strokeDashoffset} />
+        </svg>
+        <div className="pomodoro-timer-display" style={{ zIndex: 10 }}>
+          {formatTime(timeLeft)}
+        </div>
       </div>
     </div>
   );
