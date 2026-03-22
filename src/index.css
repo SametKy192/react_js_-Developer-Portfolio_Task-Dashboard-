@@ -1003,3 +1003,92 @@ body {
   gap: 16px;
   justify-content: center;
 }
+
+/* GitHub Stats styling */
+.github-widget {
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.github-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.github-username {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.github-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.github-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.stat-icon-streak { color: var(--accent); }
+.stat-icon-commits { color: var(--primary); }
+.stat-icon-stars { color: var(--warning); }
+
+.stat-info .number {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stat-info .label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.github-contribution-section {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+
+.contribution-title {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.contribution-graph {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+}
+
+.contrib-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.contrib-cell.level-0 { background-color: rgba(255,255,255,0.03); }
+.contrib-cell.level-1 { background-color: #0e4429; }
+.contrib-cell.level-2 { background-color: #006d32; }
+.contrib-cell.level-3 { background-color: #26a641; }
+.contrib-cell.level-4 { background-color: #39d353; }
+
+.contribution-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}

@@ -1,6 +1,7 @@
 import React from 'react';
 import TodoManager from './TodoManager';
 import Pomodoro from './Pomodoro';
+import GithubStats from './GithubStats';
 
 export default function Dashboard() {
   return (
@@ -16,9 +17,7 @@ export default function Dashboard() {
         </div>
         <div className="dashboard-right">
           <Pomodoro />
-          <div className="glass-panel" style={{ padding: '30px', minHeight: '150px', marginTop: '24px' }}>
-            <h3>GitHub Stats Shell</h3>
-          </div>
+          <GithubStats />
         </div>
       </div>
     </div>
