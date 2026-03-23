@@ -51,3 +51,5 @@ export default function App() {
 }
 
 // transition rules
+
+// animation wired
