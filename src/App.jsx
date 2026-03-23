@@ -49,3 +49,5 @@ export default function App() {
     </NavigationProvider>
   );
 }
+
+// transition rules
