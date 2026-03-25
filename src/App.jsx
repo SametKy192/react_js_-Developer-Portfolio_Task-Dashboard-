@@ -59,3 +59,5 @@ export default function App() {
 // check animations
 
 // tablet optimization
+
+// tablet widgets
