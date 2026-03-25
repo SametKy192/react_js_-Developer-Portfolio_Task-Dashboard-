@@ -1149,3 +1149,15 @@ body {
   position: relative;
   z-index: 10;
 }
+
+/* Tablet optimization */
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

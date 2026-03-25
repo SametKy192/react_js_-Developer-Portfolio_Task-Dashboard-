@@ -57,3 +57,5 @@ export default function App() {
 // active states
 
 // check animations
+
+// tablet optimization
