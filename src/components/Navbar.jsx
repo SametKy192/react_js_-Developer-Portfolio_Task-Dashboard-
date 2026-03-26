@@ -78,3 +78,5 @@ export default function Navbar({ theme, toggleTheme }) {
     </>
   );
 }
+
+// mobile verified
