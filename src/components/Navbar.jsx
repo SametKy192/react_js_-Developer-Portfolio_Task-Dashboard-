@@ -15,10 +15,15 @@ export default function Navbar({ theme, toggleTheme }) {
     { id: 'dashboard', label: 'Dashboard', icon: CheckSquare },
   ];
 
+  const handleNavClick = (id) => {
+    navigateTo(id);
+    setMenuOpen(false);
+  };
+
   return (
     <>
       <nav className="navbar glass-panel">
-        <div className="navbar-logo" onClick={() => navigateTo('home')}>
+        <div className="navbar-logo" onClick={() => handleNavClick('home')}>
           <Code className="logo-icon" size={24} />
           <span>DevSuite</span>
         </div>
@@ -29,8 +34,8 @@ export default function Navbar({ theme, toggleTheme }) {
             return (
               <button
                 key={item.id}
-                onClick={() => navigateTo(item.id)}
-                className={"nav-link " + (currentPage === item.id ? 'active' : '')}
+                onClick={() => handleNavClick(item.id)}
+                className={`nav-link ${currentPage === item.id ? 'active' : ''}`}
               >
                 <Icon size={16} />
                 <span>{item.label}</span>
@@ -43,11 +48,33 @@ export default function Navbar({ theme, toggleTheme }) {
         </div>
 
         <div className="mobile-toggle-container">
+          <button onClick={toggleTheme} className="theme-toggle mobile-theme">
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
           <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
+
+      {/* Mobile menu drawer */}
+      <div className={`mobile-drawer glass-panel ${menuOpen ? 'open' : ''}`}>
+        <div className="mobile-drawer-links">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                className={`mobile-nav-link ${currentPage === item.id ? 'active' : ''}`}
+              >
+                <Icon size={18} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 }
