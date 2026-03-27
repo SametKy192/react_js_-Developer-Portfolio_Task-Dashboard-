@@ -65,3 +65,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+// settings bound
