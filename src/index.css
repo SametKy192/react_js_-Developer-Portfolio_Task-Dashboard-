@@ -1240,3 +1240,14 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Dashboard settings panel */
+.dashboard-settings-panel {
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.dashboard-settings-panel h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
