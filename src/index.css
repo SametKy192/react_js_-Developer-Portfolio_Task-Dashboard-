@@ -1251,3 +1251,37 @@ body {
   font-size: 16px;
   font-weight: 600;
 }
+
+/* Language selector button */
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.lang-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+[data-theme='light'] .lang-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.mobile-lang {
+  border: 1px solid var(--border-color);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+

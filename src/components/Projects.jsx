@@ -1,87 +1,79 @@
 import React, { useState } from 'react';
+import { useNavigation } from '../context/NavigationContext';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 
-const initialProjects = [
-  {
-    title: 'E-Commerce Platform API',
-    description: 'A robust Node.js microservice architecture for high-traffic inventory and payment dispatch.',
-    category: 'Backend',
-    tags: ['Node.js', 'Express', 'Redis', 'Docker'],
-    github: 'https://github.com/example/ecommerce-api',
-    demo: '#',
-  },
-  {
-    title: 'AetherFinance Dashboard',
-    description: 'Sleek financial tracker showing real-time budget trends, animated SVG graphs, and dark mode.',
-    category: 'Frontend',
-    tags: ['React', 'CSS Modules', 'SVG Charts', 'LocalStorage'],
-    github: 'https://github.com/example/aetherfinance',
-    demo: '#',
-  },
-  {
-    title: 'AI Prompt Playground',
-    description: 'Prompt testing sandbox that interfaces with OpenAI & Anthropic APIs to log output analytics.',
-    category: 'Fullstack',
-    tags: ['Next.js', 'PostgreSQL', 'Tailwind', 'AI API'],
-    github: 'https://github.com/example/prompt-play',
-    demo: '#',
-  },
-  {
-    title: 'Fitness Tracker App',
-    description: 'Cross-platform mobile application utilizing device sensors to monitor workout progress.',
-    category: 'Mobile',
-    tags: ['React Native', 'Expo', 'Redux Toolkit'],
-    github: 'https://github.com/example/fitness-track',
-    demo: '#',
-  },
-];
-
+/**
+ * Projects Bileşeni - Proje Vitrini Sayfası.
+ * Geliştirilen projeleri listeler ve kategorilere (Frontend, Backend, Fullstack vb.) göre dinamik filtreleme sunar.
+ */
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState('All');
-  const filters = ['All', 'Frontend', 'Backend', 'Fullstack', 'Mobile'];
+  const { t } = useNavigation(); // Çeviri metinlerini alıyoruz
+  const [activeFilter, setActiveFilter] = useState('All'); // Aktif filtre kategorisi durumu
 
+  // Filtre butonlarının listesi (Kimlik ve Çevirileriyle birlikte)
+  const filters = [
+    { id: 'All', label: t.todoAll },
+    { id: 'Frontend', label: 'Frontend' },
+    { id: 'Backend', label: 'Backend' },
+    { id: 'Fullstack', label: 'Fullstack' },
+    { id: 'Mobile', label: 'Mobile' }
+  ];
+
+  // Aktif dilin proje listesini çekiyoruz
+  const projectsList = t.projectsData || [];
+
+  // Seçilen filtreye göre projeleri filtreleyen fonksiyon
   const filteredProjects = activeFilter === 'All'
-    ? initialProjects
-    : initialProjects.filter(p => p.category === activeFilter);
+    ? projectsList
+    : projectsList.filter(p => p.category === activeFilter);
 
   return (
     <div className="projects-page">
+      {/* Sayfa Başlığı */}
       <div className="section-header">
-        <h2 className="section-title">Projects</h2>
-        <p className="section-subtitle">Some of my recent engineering projects</p>
+        <h2 className="section-title">{t.projectsTitle}</h2>
+        <p className="section-subtitle">{t.projectsSubtitle}</p>
       </div>
 
+      {/* Kategori Filtre Butonları */}
       <div className="filters-container">
         {filters.map((filter) => (
           <button
-            key={filter}
-            onClick={() => setActiveFilter(filter)}
-            className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
+            key={filter.id}
+            onClick={() => setActiveFilter(filter.id)}
+            className={`filter-btn ${activeFilter === filter.id ? 'active' : ''}`}
           >
-            {filter}
+            {filter.label}
           </button>
         ))}
       </div>
 
+      {/* Proje Kartları Izgarası (Grid) */}
       <div className="projects-grid">
         {filteredProjects.map((project, idx) => (
           <div key={idx} className="project-card glass-panel">
+            {/* Üst Kısım: İkon ve Harici Bağlantı Linkleri */}
             <div className="project-header">
               <FolderGit2 className="project-icon" size={24} />
               <div className="project-links">
-                <a href={project.github} className="project-link">
+                {/* Fallback olarak demo/github linkleri varsayılan olarak eklendi */}
+                <a href="https://github.com/SametKy192" target="_blank" rel="noopener noreferrer" className="project-link" title="GitHub">
                   <Github size={18} />
                 </a>
-                <a href={project.demo} className="project-link">
+                <a href="#" className="project-link" title="Live Demo">
                   <ExternalLink size={18} />
                 </a>
               </div>
             </div>
+            
+            {/* Orta Kısım: Kategori, Başlık ve Açıklama */}
             <div className="project-content">
               <span className="project-category">{project.category}</span>
               <h3 className="project-card-title">{project.title}</h3>
               <p className="project-card-desc">{project.description}</p>
             </div>
+            
+            {/* Alt Kısım: Projede Kullanılan Teknoloji Etiketleri */}
             <div className="project-footer">
               <div className="project-tags">
                 {project.tags.map((tag, tIdx) => (
